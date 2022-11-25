@@ -851,6 +851,7 @@ class Project:
         sync_strategy=None,
         upstream=None,
         parent=None,
+        review_name=None,
         use_git_worktrees=False,
         is_derived=False,
         gitlink_path: Optional[str] = None,
@@ -910,6 +911,7 @@ class Project:
         self.sync_strategy = sync_strategy
         self.upstream = upstream
         self.parent = parent
+        self.review_name = review_name or name
         # NB: Do not use this setting in __init__ to change behavior so that the
         # manifest.git checkout can inspect & change it after instantiating.
         # See the XmlManifest init code for more info.

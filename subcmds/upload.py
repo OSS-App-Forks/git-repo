@@ -429,9 +429,10 @@ Gerrit Code Review:  https://www.gerritcodereview.com/
                 opt.dest_branch or project.dest_branch or project.revisionExpr
             )
             print(
-                "Upload project %s/ to remote branch %s%s:"
+                "Upload project %s/ to remote project %s and branch %s%s:"
                 % (
                     project.RelPath(local=opt.this_manifest_only),
+                    project.review_name,
                     destination,
                     " (private)" if opt.private else "",
                 )
@@ -893,7 +894,7 @@ Gerrit Code Review:  https://www.gerritcodereview.com/
         ret = 0
         for manifest in manifests.values():
             pending_proj_names = [
-                project.name
+                project.review_name
                 for (project, available) in pending
                 if project.manifest.topdir == manifest.topdir
             ]
