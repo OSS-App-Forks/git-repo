@@ -1889,7 +1889,12 @@ class Project:
             branch.remote.projectname = self.name
             branch.remote.Save()
 
-        url = branch.remote.ReviewUrl(self.UserEmail, validate_certs)
+        orig_projectname = branch.remote.projectname
+        try:
+            branch.remote.projectname = self.review_name
+            url = branch.remote.ReviewUrl(self.UserEmail, validate_certs)
+        finally:
+            branch.remote.projectname = orig_projectname
         if url is None:
             raise error.UploadError("review not configured", project=self.name)
         cmd = ["push"]
