@@ -298,6 +298,10 @@ class Info(command.PagedCommand):
         headtext(project.name)
         out.nl()
 
+        heading("ReviewProject: ")
+        headtext(project.review_name)
+        out.nl()
+
         heading("Mount path: ")
         headtext(project.worktree)
         out.nl()
