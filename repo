@@ -120,7 +120,7 @@ if __name__ == "__main__":
 # repo default configuration
 #
 REPO_URL = (
-    os.environ.get("REPO_URL") or "https://gerrit.googlesource.com/git-repo"
+    os.environ.get("REPO_URL") or "https://github.com/OSS-App-Forks/git-repo"
 )
 REPO_REV = os.environ.get("REPO_REV") or "stable"
 # URL to file bug reports for repo tool issues.
