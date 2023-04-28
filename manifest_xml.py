@@ -1977,7 +1977,12 @@ https://gerrit.googlesource.com/git-repo/+/HEAD/docs/manifest-format.md
         """Return the default sync-tags value for a project."""
         if self._default.sync_tags is not None:
             return self._default.sync_tags
-        if (clone_depth or self.manifestProject.depth) and not self.IsMirror:
+        effective_depth = (
+            None
+            if clone_depth == -1
+            else (clone_depth or self.manifestProject.depth)
+        )
+        if effective_depth and not self.IsMirror:
             return False
         return True
 
@@ -2028,7 +2033,7 @@ https://gerrit.googlesource.com/git-repo/+/HEAD/docs/manifest-format.md
         sync_s = XmlBool(node, "sync-s", self._default.sync_s)
 
         clone_depth = XmlInt(node, "clone-depth")
-        if clone_depth is not None and clone_depth <= 0:
+        if clone_depth is not None and clone_depth <= 0 and clone_depth != -1:
             raise error.ManifestParseError(
                 '%s: clone-depth must be greater than 0, not "%s"'
                 % (self.manifestFile, clone_depth)

@@ -3697,6 +3697,8 @@ class Project:
 
     def _GetCloneDepth(self) -> Optional[int]:
         """Return configured shallow clone depth for this project, or None."""
+        if self.clone_depth == -1:
+            return None
         return self.clone_depth or self.manifest.manifestProject.depth
 
     def _GetPreFetchRevisionId(self) -> Optional[str]:
@@ -4198,7 +4200,7 @@ class Project:
             cmd.append("--filter=%s" % clone_filter)
             self.EnableRepositoryExtension("partialclone", self.remote.name)
 
-        if depth:
+        if depth and depth != -1:
             cmd.append("--depth=%s" % depth)
         else:
             # If this repo has shallow objects, then we don't know which refs
